@@ -66,6 +66,7 @@ final class Presets
             ->withMode(Mode::Transcription)
             ->withBlankLine(BlankLine::Paragraph)
             ->withHyphenBreak(true)
+            ->withLineSeparator("\n")
             ->withRawHtml(RawHtml::Escape)
             ->withConstructs(Constructs::gap(), Constructs::unclearDoubleBrackets(), Constructs::supplied(), Constructs::deletionBraces()));
     }
@@ -83,6 +84,7 @@ final class Presets
             ->withBlankLine(BlankLine::Ignore)
             ->withHyphenBreak(true)
             ->withHoistFirstPageBreak(true)
+            ->withLineSeparator("\n")
             ->withInlineMarkdown(links: true, emphasis: false)
             ->withRawHtml(RawHtml::Pass)
             ->withComments(true, '/^\s*Maschinelle (Erst)?[Ll]esung/u'));

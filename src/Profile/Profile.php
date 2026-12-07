@@ -94,8 +94,9 @@ final class Profile
             Role::HEADING => 'p',
             'list.bullet' => 'list[@type="marked"]',
             // EAD has no start number for a list: the numbers stay text
-            // (`20. Jahrgang`), in a list the reader does not number again.
-            'list.ordered' => 'list[@type="simple"]',
+            // (`20. Jahrgang`), in a list without a type, which the reader
+            // does not number again (apeEAD rejects `@type="simple"`).
+            'list.ordered' => 'list',
             Role::ITEM => 'item',
             Role::BLOCKQUOTE => 'blockquote',
             Role::EMPHASIS => 'emph[@render="italic"]',

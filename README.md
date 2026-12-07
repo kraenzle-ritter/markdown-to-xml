@@ -36,7 +36,7 @@ A profile says which element a *role* becomes. Built in: `Profile::tei()`, `Prof
 |---|---|---|---|
 | paragraph | `p` | `p` | `p` |
 | heading (`heading.1` …) | `head[@type=main/section/subsection]` | `p` | `p` |
-| list.bullet / list.ordered | `list[@type=unordered/ordered]` | `list[@type=marked/simple]` | `list[@listtype=unordered]` |
+| list.bullet / list.ordered | `list[@type=unordered/ordered]` | `list[@type=marked]` / `list` | `list[@listtype=unordered]` |
 | item / item.ordered | `item` / `item[@n]` | `item` (number as text) | `item` (number as text) |
 | emphasis / strong | `hi[@rend=italic/bold]` | `emph[@render=italic/bold]` | `emph[@render=…]` |
 | link | `ref[@target]` | `extref[@xlink:href]` | `ref[@href]` |
@@ -114,7 +114,7 @@ A profile without a mapping for a construct's role keeps the source text (`[x]` 
 
 ## Transcription mode
 
-Line-oriented diplomatic transcriptions: every source line is a line of the original (`<lb n/>`), `## <image id>` a page break (`<pb facs n/>`), `¶` (and, optionally, an empty line) a new paragraph. A line ending in `-` joins the next (`<lb break="no"/>`), except before «und», «oder» … (a suspended compound: «graf- / unnd herrschafften»). `#`, `-`, `1.` at the start of a line are text. Constructs, comments and, if enabled, links and emphasis work within lines.
+Line-oriented diplomatic transcriptions: every source line is a line of the original (`<lb n/>`), `## <image id>` a page break (`<pb facs n/>`), `¶` (and, optionally, an empty line) a new paragraph. A line ending in `-` joins the next (`<lb break="no"/>`), except before «und», «oder» … (a suspended compound: «graf- / unnd herrschafften»). `#`, `-`, `1.` at the start of a line are text. Constructs, comments and, if enabled, links and emphasis work within lines. `withLineSeparator("\n")` puts a newline before each `<lb/>` and `<pb/>` that does not start its parent, so the XML has one source line per line and words stay apart when the text is read without the elements (on in the `lub` and `sgMissiven` presets).
 
 ## Presets
 

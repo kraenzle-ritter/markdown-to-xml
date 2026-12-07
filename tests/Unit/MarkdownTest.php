@@ -26,7 +26,7 @@ final class MarkdownTest extends TestCase
         $markdown = "**fett** und [Link](https://example.org \"Titel\")\n\n1. eins\n2. zwei";
 
         $this->assertSame(
-            '<p><emph render="bold">fett</emph> und <extref xlink:href="https://example.org" xlink:title="Titel">Link</extref></p><list type="simple"><item>1. eins</item><item>2. zwei</item></list>',
+            '<p><emph render="bold">fett</emph> und <extref xlink:href="https://example.org" xlink:title="Titel">Link</extref></p><list><item>1. eins</item><item>2. zwei</item></list>',
             $this->xml(new Converter(Profile::ead2002()), $markdown),
         );
         $this->assertSame(
@@ -68,7 +68,7 @@ final class MarkdownTest extends TestCase
             $this->xml($this->tei(), "20. Jahrgang\n21. Jahrgang"),
         );
         $this->assertSame(
-            '<list type="simple"><item><p>3) a</p></item><item><p>4) b</p></item></list>',
+            '<list><item><p>3) a</p></item><item><p>4) b</p></item></list>',
             $this->xml(new Converter(Profile::ead2002()), "3) a\n\n4) b"),
         );
     }

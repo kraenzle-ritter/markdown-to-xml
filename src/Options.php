@@ -61,6 +61,13 @@ final class Options
      */
     public ?string $keepHyphenBefore = '/^\s*(und|unnd|vnd|oder|odder|noch|bis|sowie|u\.)\b/u';
 
+    /**
+     * Text put before each `<lb/>` and `<pb/>` that does not start its parent,
+     * e.g. "\n": one source line per output line, and words stay apart when
+     * the text is read without the elements. Empty: none.
+     */
+    public string $lineSeparator = '';
+
     /** The first page break of the text stands before the first paragraph, not in it (sg-missiven). */
     public bool $hoistFirstPageBreak = false;
 
@@ -127,6 +134,11 @@ final class Options
     public function withBlockSeparator(string $separator): self
     {
         return $this->with('blockSeparator', $separator);
+    }
+
+    public function withLineSeparator(string $separator): self
+    {
+        return $this->with('lineSeparator', $separator);
     }
 
     public function withComments(bool $keep, ?string $dropMatching = null): self

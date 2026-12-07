@@ -428,6 +428,10 @@ final class DomRenderer
             return;
         }
 
+        if ($isPageBreak && $found) {
+            $this->separateLine($parent);
+        }
+
         $element = $this->container([$node->role], $node->vars, $node, $parent, empty: $node->empty);
         if (! $node->empty) {
             $this->renderInlines($node, $element);
@@ -505,7 +509,23 @@ final class DomRenderer
         $this->pendingLine = false;
         $noBreak = $this->breakNo;
         $this->breakNo = false;
+        $this->separateLine($parent);
         $this->lineBreak($parent, $noBreak);
+    }
+
+    /** Transcription: the line separator before a line or page break that does not start its parent. */
+    private function separateLine(DOMNode $parent): void
+    {
+        if ($this->options->lineSeparator === '' || $this->options->mode !== Mode::Transcription) {
+            return;
+        }
+
+        $last = $parent->lastChild;
+        if ($last === null || ($last instanceof DOMText && preg_match('/\s$/u', $last->data))) {
+            return;
+        }
+
+        $parent->appendChild($this->dom->createTextNode($this->options->lineSeparator));
     }
 
     // Raw HTML
