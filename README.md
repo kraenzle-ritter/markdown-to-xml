@@ -123,9 +123,9 @@ Presets::sgMissiven();   // St. Gallen Missiven (zero)
 `tools/` compares the presets with the conversions they replace, on real data:
 
 ```bash
-php tools/compare-lub.php ~/Sites/lub3-data/1_transkriptionen/13_converted
-php tools/compare-sg.php ~/Dropbox/sg-missiven/2_transcriptions
-php tools/compare-anton.php ~/Sites/anton.test <dir with base64 notes, one per line>
+php tools/compare-lub.php <lub3-data>/1_transkriptionen/13_converted
+php tools/compare-sg.php <sg-missiven>/2_transcriptions
+php tools/compare-anton.php <anton checkout> <dir with base64 notes, one per line>
 ```
 
 They report identical files, differences explained by known causes, and the rest. `compare-anton.php` never prints note text, only counts and masked structure.
