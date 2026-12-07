@@ -16,7 +16,9 @@ use League\CommonMark\Node\Inline\Text;
  */
 final class PairMarkers
 {
-    public function __construct(private readonly Warnings $warnings) {}
+    public function __construct(private readonly Warnings $warnings)
+    {
+    }
 
     public function __invoke(DocumentParsedEvent $event): void
     {

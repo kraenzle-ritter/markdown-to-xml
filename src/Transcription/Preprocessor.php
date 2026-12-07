@@ -19,7 +19,9 @@ final class Preprocessor
 
     public const MARK_CLOSE = "\u{E001}";
 
-    public function __construct(private readonly Options $options) {}
+    public function __construct(private readonly Options $options)
+    {
+    }
 
     public function __invoke(string $text): string
     {
@@ -31,7 +33,7 @@ final class Preprocessor
 
             if ($this->options->pageBreakPrefix !== '' && str_starts_with($trimmed, $this->options->pageBreakPrefix)) {
                 $id = trim(ltrim(substr($trimmed, strlen($this->options->pageBreakPrefix)), '#'));
-                $out[] = self::MARK_OPEN.$id.self::MARK_CLOSE;
+                $out[] = self::MARK_OPEN . $id . self::MARK_CLOSE;
 
                 continue;
             }
@@ -51,7 +53,7 @@ final class Preprocessor
             }
 
             if (str_starts_with($trimmed, '<!--') && ! str_contains($trimmed, '-->')) {
-                $line = rtrim($line, '- ').' -->';
+                $line = rtrim($line, '- ') . ' -->';
             }
 
             $out[] = $line;

@@ -112,7 +112,8 @@ final class DomRenderer
         private readonly Profile $profile,
         private readonly Options $options,
         private readonly Warnings $warnings,
-    ) {}
+    ) {
+    }
 
     public function render(Document $document, DOMDocument $dom): DOMDocumentFragment
     {
@@ -122,8 +123,8 @@ final class DomRenderer
         $this->breakNo = false;
         $this->lastText = null;
         $this->hoisted = false;
-        $this->structural = new \SplObjectStorage;
-        $this->blocks = new \SplObjectStorage;
+        $this->structural = new \SplObjectStorage();
+        $this->blocks = new \SplObjectStorage();
 
         $fragment = $dom->createDocumentFragment();
 
@@ -190,9 +191,9 @@ final class DomRenderer
     {
         match (true) {
             $node instanceof Paragraph => $this->renderParagraph($node, $parent),
-            $node instanceof Heading => $this->renderInlines($node, $this->container(['heading.'.$node->getLevel(), Role::HEADING], ['level' => $node->getLevel()], $node, $parent, block: true, inlineContent: true)),
+            $node instanceof Heading => $this->renderInlines($node, $this->container(['heading.' . $node->getLevel(), Role::HEADING], ['level' => $node->getLevel()], $node, $parent, block: true, inlineContent: true)),
             $node instanceof ListBlock => $this->renderBlocks($node, $this->container(
-                ['list.'.$node->getListData()->type, Role::LIST],
+                ['list.' . $node->getListData()->type, Role::LIST],
                 ['start' => $node->getListData()->start],
                 $node, $parent, block: true,
             )),
@@ -207,7 +208,7 @@ final class DomRenderer
             $node instanceof Table => $this->renderBlocks($node, $this->container([Role::TABLE], [], $node, $parent, block: true)),
             $node instanceof TableSection => $this->renderBlocks($node, $parent),
             $node instanceof TableRow => $this->renderBlocks($node, $this->container([Role::TABLE_ROW], [], $node, $parent, block: true)),
-            $node instanceof TableCell => $this->renderInlines($node, $this->container(['table_cell.'.$node->getType(), Role::TABLE_CELL], [], $node, $parent, block: true)),
+            $node instanceof TableCell => $this->renderInlines($node, $this->container(['table_cell.' . $node->getType(), Role::TABLE_CELL], [], $node, $parent, block: true)),
             default => $this->renderUnknownBlock($node, $parent),
         };
     }
@@ -272,8 +273,10 @@ final class DomRenderer
             $this->lastText = null;
 
             $first = $node->firstChild();
-            if ($this->options->hoistFirstPageBreak && ! $this->hoisted
-                && $first instanceof ConstructNode && $first->role === Role::PAGE_BREAK) {
+            if (
+                $this->options->hoistFirstPageBreak && ! $this->hoisted
+                && $first instanceof ConstructNode && $first->role === Role::PAGE_BREAK
+            ) {
                 $this->renderInline($first, $parent);
                 $skipFirst = true;
             }
@@ -677,8 +680,10 @@ final class DomRenderer
             $this->beforeContent($current);
             $element = $this->newElement($name);
             foreach ($attributes as $attribute => $value) {
-                if (($allowed === true || in_array($attribute, $allowed, true))
-                    && ! preg_match('/^(on|xmlns)/i', $attribute)) {
+                if (
+                    ($allowed === true || in_array($attribute, $allowed, true))
+                    && ! preg_match('/^(on|xmlns)/i', $attribute)
+                ) {
                     $this->setAttribute($element, $attribute, $value);
                 }
             }

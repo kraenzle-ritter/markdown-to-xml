@@ -25,7 +25,8 @@ class LeafConstruct implements Construct, InlineParserInterface
         private readonly array $literals = [],
         private readonly ?string $regex = null,
         private readonly int $priority = 100,
-    ) {}
+    ) {
+    }
 
     public function role(): string
     {
@@ -50,7 +51,7 @@ class LeafConstruct implements Construct, InlineParserInterface
         // league's engine combines all match regexes, so named groups are lost;
         // match again for them.
         $vars = [];
-        if ($this->regex !== null && preg_match('/'.str_replace('/', '\\/', $this->regex).'/u', $match, $m)) {
+        if ($this->regex !== null && preg_match('/' . str_replace('/', '\\/', $this->regex) . '/u', $match, $m)) {
             foreach ($m as $key => $value) {
                 if (is_string($key)) {
                     $vars[$key] = $value;

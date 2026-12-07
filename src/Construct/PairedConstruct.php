@@ -43,7 +43,8 @@ class PairedConstruct implements Construct, InlineParserInterface
         private readonly bool $flanking = false,
         private readonly bool $multiline = true,
         private readonly bool $notAReference = false,
-    ) {}
+    ) {
+    }
 
     public function role(): string
     {

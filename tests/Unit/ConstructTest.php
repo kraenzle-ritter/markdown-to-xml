@@ -16,7 +16,10 @@ final class ConstructTest extends TestCase
     private function lub(): Converter
     {
         return $this->tei(Options::make()->withConstructs(
-            Constructs::gap(), Constructs::unclearDoubleBrackets(), Constructs::supplied(), Constructs::deletionBraces(),
+            Constructs::gap(),
+            Constructs::unclearDoubleBrackets(),
+            Constructs::supplied(),
+            Constructs::deletionBraces(),
         ));
     }
 

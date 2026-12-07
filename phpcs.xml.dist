@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<ruleset name="markdown-to-xml">
+    <description>PSR-12, without the line length limit (long specs and regexes read better on one line).</description>
+    <file>src</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"/>
+    <rule ref="PSR12">
+        <exclude name="Generic.Files.LineLength"/>
+    </rule>
+    <!-- Test names read as sentences: test_a_link_is_not_supplied -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName">
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+</ruleset>

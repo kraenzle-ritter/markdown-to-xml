@@ -14,7 +14,7 @@ final class PageBreak extends LeafConstruct
     {
         parent::__construct(
             Role::PAGE_BREAK,
-            regex: Preprocessor::MARK_OPEN.'(?<id>[^'.Preprocessor::MARK_CLOSE.']*)'.Preprocessor::MARK_CLOSE,
+            regex: Preprocessor::MARK_OPEN . '(?<id>[^' . Preprocessor::MARK_CLOSE . ']*)' . Preprocessor::MARK_CLOSE,
             priority: 250,
         );
     }

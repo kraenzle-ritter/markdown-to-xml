@@ -76,7 +76,7 @@ final class Options
 
     public static function make(): self
     {
-        return new self;
+        return new self();
     }
 
     public function withMode(Mode $mode): self

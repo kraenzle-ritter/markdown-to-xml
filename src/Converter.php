@@ -34,9 +34,9 @@ final class Converter
 
     public function __construct(
         private readonly Profile $profile,
-        private readonly Options $options = new Options,
+        private readonly Options $options = new Options(),
     ) {
-        $this->warnings = new Warnings;
+        $this->warnings = new Warnings();
     }
 
     public function toFragment(string $markdown, DOMDocument $document): DOMDocumentFragment
@@ -114,7 +114,7 @@ final class Converter
         ]);
 
         if ($this->options->mode === Mode::Markdown) {
-            $environment->addExtension(new CommonMarkCoreExtension);
+            $environment->addExtension(new CommonMarkCoreExtension());
             foreach ($this->options->extensions as $extension) {
                 $environment->addExtension($extension);
             }

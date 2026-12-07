@@ -1,0 +1,48 @@
+name: Quality Assurance
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 2 * * 1' # Weekly on Monday at 2 AM
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    name: Security Check
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        extensions: dom, libxml, mbstring
+
+    - name: Install dependencies
+      run: composer update --no-progress --prefer-dist
+
+    - name: Security check
+      run: composer audit
+
+  dependency-check:
+    runs-on: ubuntu-latest
+    name: Dependency Analysis
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        extensions: dom, libxml, mbstring
+
+    - name: Install dependencies
+      run: composer update --no-progress --prefer-dist
+
+    - name: Check for outdated dependencies
+      run: composer outdated --direct || true

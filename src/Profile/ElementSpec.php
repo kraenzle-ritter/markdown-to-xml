@@ -24,7 +24,8 @@ final class ElementSpec
     public function __construct(
         public readonly string $name,
         public readonly array $attributes = [],
-    ) {}
+    ) {
+    }
 
     public static function parse(string $spec): self
     {

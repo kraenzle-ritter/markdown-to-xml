@@ -133,7 +133,7 @@ final class MarkdownTest extends TestCase
     {
         $profile = Profile::tei()->with('link', function ($node, $context, array $vars) {
             if (preg_match('#^/objects/(\d+)$#', (string) $vars['url'], $m)) {
-                return $context->createElement('ref[@type="identifier"][@target={target}]', ['target' => 'lub-objects-'.$m[1]]);
+                return $context->createElement('ref[@type="identifier"][@target={target}]', ['target' => 'lub-objects-' . $m[1]]);
             }
 
             return $context->createElement('ref[@target={url}]', $vars);
@@ -156,7 +156,7 @@ final class MarkdownTest extends TestCase
 
     public function test_tables_with_the_extension(): void
     {
-        $converter = $this->tei(Options::make()->withExtensions(new TableExtension));
+        $converter = $this->tei(Options::make()->withExtensions(new TableExtension()));
 
         $this->assertSame(
             '<table><row><cell role="label">A</cell><cell role="label">B</cell></row><row><cell>1</cell><cell>2</cell></row></table>',
@@ -174,7 +174,7 @@ final class MarkdownTest extends TestCase
 
     public function test_a_fragment_joins_a_document_in_the_same_namespace(): void
     {
-        $dom = new \DOMDocument;
+        $dom = new \DOMDocument();
         $dom->loadXML('<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><note/></body></text></TEI>');
         $note = $dom->getElementsByTagName('note')->item(0);
 

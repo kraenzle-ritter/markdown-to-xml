@@ -18,6 +18,6 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 
     protected function tei(?Options $options = null): Converter
     {
-        return new Converter(Profile::tei(), $options ?? new Options);
+        return new Converter(Profile::tei(), $options ?? new Options());
     }
 }

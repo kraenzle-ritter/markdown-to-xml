@@ -1,5 +1,15 @@
 # markdown-to-xml
 
+[![PHP Version](https://img.shields.io/badge/php-%3E%3D8.2-blue.svg)](https://php.net/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/kraenzle-ritter/markdown-to-xml/actions/workflows/ci.yml/badge.svg)](https://github.com/kraenzle-ritter/markdown-to-xml/actions/workflows/ci.yml)
+[![Quality Assurance](https://github.com/kraenzle-ritter/markdown-to-xml/actions/workflows/qa.yml/badge.svg)](https://github.com/kraenzle-ritter/markdown-to-xml/actions/workflows/qa.yml)
+[![Downloads](https://img.shields.io/packagist/dt/kraenzle-ritter/markdown-to-xml)](https://packagist.org/packages/kraenzle-ritter/markdown-to-xml)
+[![Latest Version](https://img.shields.io/packagist/v/kraenzle-ritter/markdown-to-xml)](https://packagist.org/packages/kraenzle-ritter/markdown-to-xml)
+[![TEI P5](https://img.shields.io/badge/TEI-P5-orange.svg)](https://tei-c.org/)
+[![EAD](https://img.shields.io/badge/EAD-2002%20%7C%203-orange.svg)](https://www.loc.gov/ead/)
+[![Composer](https://img.shields.io/badge/composer-ready-blue.svg)](https://getcomposer.org/)
+
 Markdown to XML for archives and editions: TEI, EAD 2002 and EAD3 from one parser, configurable per project and extensible with project-specific syntax. Replaces `kraenzle-ritter/markdown-to-tei` and `kraenzle-ritter/markdown-to-ead`.
 
 ```php
@@ -134,5 +144,6 @@ They report identical files, differences explained by known causes, and the rest
 
 ```bash
 composer install
-vendor/bin/phpunit
+composer test   # PHPUnit
+composer cs     # PSR-12 (composer cbf fixes)
 ```

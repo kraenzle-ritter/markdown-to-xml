@@ -15,7 +15,7 @@ final class TranscriptionTest extends TestCase
 
         $this->assertSame(
             '<p><pb facs="lub-media-1" n="1"/><lb n="1"/>Wolgeborner herr,</p>'
-            .'<p><lb n="2"/>euwer gnaden<lb n="3"/>schreiben vom <supplied>31.1.1584</supplied><pb facs="lub-media-2" n="2"/><lb n="4"/>habenndt wir</p>',
+            . '<p><lb n="2"/>euwer gnaden<lb n="3"/>schreiben vom <supplied>31.1.1584</supplied><pb facs="lub-media-2" n="2"/><lb n="4"/>habenndt wir</p>',
             $this->xml(Presets::lub(), $source),
         );
     }
@@ -63,7 +63,7 @@ final class TranscriptionTest extends TestCase
 
         $this->assertSame(
             '<pb facs="StadtASG_1.jpg" n="1"/><p><lb n="1"/>Unnser fründtlich<lb n="2"/>willig dienst</p>'
-            .'<p><lb n="3"/><ref target="https://x.org">Brief</ref> <choice><abbr>fl.</abbr><expan>Gulden</expan></choice></p>',
+            . '<p><lb n="3"/><ref target="https://x.org">Brief</ref> <choice><abbr>fl.</abbr><expan>Gulden</expan></choice></p>',
             $this->xml(Presets::sgMissiven(), $source),
         );
     }

@@ -22,21 +22,23 @@ use League\CommonMark\Parser\Inline\NewlineParser;
  */
 final class TranscriptionExtension implements ExtensionInterface
 {
-    public function __construct(private readonly Options $options) {}
+    public function __construct(private readonly Options $options)
+    {
+    }
 
     public function register(EnvironmentBuilderInterface $environment): void
     {
         $environment
-            ->addInlineParser(new NewlineParser, 200)
-            ->addInlineParser(new EntityParser, 70)
-            ->addInlineParser(new HtmlInlineParser, 40)
-            ->addInlineParser(new PageBreak, 250);
+            ->addInlineParser(new NewlineParser(), 200)
+            ->addInlineParser(new EntityParser(), 70)
+            ->addInlineParser(new HtmlInlineParser(), 40)
+            ->addInlineParser(new PageBreak(), 250);
 
         if ($this->options->inlineLinks) {
             $environment
-                ->addInlineParser(new CloseBracketParser, 30)
-                ->addInlineParser(new OpenBracketParser, 20)
-                ->addInlineParser(new BangParser, 10);
+                ->addInlineParser(new CloseBracketParser(), 30)
+                ->addInlineParser(new OpenBracketParser(), 20)
+                ->addInlineParser(new BangParser(), 10);
         }
 
         if ($this->options->inlineEmphasis) {
