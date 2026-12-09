@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 – 2026-12-09
 
 - Transcription mode: new option `withJoinMark()`, a line-end mark that always joins the next line (`<lb break="no"/>`), also before «und», «oder» …, where a hyphen stays. The `lub` preset uses `=`, for words like «urkh= / und» (urkhund).
 
