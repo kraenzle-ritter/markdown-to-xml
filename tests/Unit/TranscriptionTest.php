@@ -50,6 +50,36 @@ final class TranscriptionTest extends TestCase
         );
     }
 
+    public function test_a_join_mark_joins_before_und_too(): void
+    {
+        $this->assertSame(
+            '<p><lb n="1"/>Deß zu urkh
+<lb break="no" n="2"/>und haben wür</p>',
+            $this->xml(Presets::lub(), "Deß zu urkh=\nund haben wür"),
+        );
+        $this->assertSame(
+            '<p><lb n="1"/>wildt
+<lb break="no" n="2"/>predt</p>',
+            $this->xml(Presets::lub(), "wildt= \npredt"),
+            'trailing whitespace after the mark does not matter',
+        );
+        $this->assertSame(
+            '<p><lb n="1"/>a = b
+<lb n="2"/>c</p>',
+            $this->xml(Presets::lub(), "a = b\nc"),
+            'a mark inside the line is text',
+        );
+    }
+
+    public function test_without_a_join_mark_the_equals_sign_is_text(): void
+    {
+        $this->assertSame(
+            '<p><lb n="1"/>urkh=
+<lb n="2"/>und</p>',
+            $this->xml(Presets::sgMissiven(), "¶\nurkh=\nund"),
+        );
+    }
+
     public function test_line_starts_are_not_markdown(): void
     {
         $this->assertSame(

@@ -462,6 +462,14 @@ final class DomRenderer
     private function newline(bool $hard, DOMNode $parent, string $nextLine = ''): void
     {
         if ($this->options->mode === Mode::Transcription) {
+            $mark = $this->options->joinMark;
+            if ($mark !== null && $this->lastText !== null && str_ends_with(rtrim($this->lastText->data), $mark)) {
+                $this->lastText->data = substr(rtrim($this->lastText->data), 0, -strlen($mark));
+                $this->breakNo = true;
+                $this->pendingLine = true;
+
+                return;
+            }
             $keep = $this->options->keepHyphenBefore !== null && preg_match($this->options->keepHyphenBefore, $nextLine) === 1;
             if ($this->options->hyphenBreak && ! $keep && $this->lastText !== null && preg_match('/-\s*$/u', $this->lastText->data)) {
                 $this->lastText->data = (string) preg_replace('/-\s*$/u', '', $this->lastText->data);

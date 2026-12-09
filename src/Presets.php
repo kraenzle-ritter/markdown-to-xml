@@ -58,7 +58,8 @@ final class Presets
     /**
      * LUB transcriptions (lub3 `lub:create-tei`): every line `<lb n/>`, `## id`
      * a numbered `<pb>`, an empty line or `¶` a new paragraph, `[…]` gap,
-     * `[[x]]` unclear, `[x]` supplied, `{x}` deletion. No Markdown links or emphasis.
+     * `[[x]]` unclear, `[x]` supplied, `{x}` deletion, `=` at line end joins
+     * always (a split word before «und»). No Markdown links or emphasis.
      */
     public static function lub(): Converter
     {
@@ -66,6 +67,7 @@ final class Presets
             ->withMode(Mode::Transcription)
             ->withBlankLine(BlankLine::Paragraph)
             ->withHyphenBreak(true)
+            ->withJoinMark('=')
             ->withLineSeparator("\n")
             ->withRawHtml(RawHtml::Escape)
             ->withConstructs(Constructs::gap(), Constructs::unclearDoubleBrackets(), Constructs::supplied(), Constructs::deletionBraces()));

@@ -62,6 +62,13 @@ final class Options
     public ?string $keepHyphenBefore = '/^\s*(und|unnd|vnd|oder|odder|noch|bis|sowie|u\.)\b/u';
 
     /**
+     * A line ending in this mark always joins the next one, before «und» too:
+     * the mark goes, the next `<lb/>` gets `@break="no"` («urkh=» / «und haben»
+     * is the word «urkhund»). Null: no such mark.
+     */
+    public ?string $joinMark = null;
+
+    /**
      * Text put before each `<lb/>` and `<pb/>` that does not start its parent,
      * e.g. "\n": one source line per output line, and words stay apart when
      * the text is read without the elements. Empty: none.
@@ -162,6 +169,11 @@ final class Options
     public function withKeepHyphenBefore(?string $pattern): self
     {
         return $this->with('keepHyphenBefore', $pattern);
+    }
+
+    public function withJoinMark(?string $mark): self
+    {
+        return $this->with('joinMark', $mark === '' ? null : $mark);
     }
 
     public function withHoistFirstPageBreak(bool $hoist): self

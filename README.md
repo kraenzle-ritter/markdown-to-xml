@@ -114,7 +114,7 @@ A profile without a mapping for a construct's role keeps the source text (`[x]` 
 
 ## Transcription mode
 
-Line-oriented diplomatic transcriptions: every source line is a line of the original (`<lb n/>`), `## <image id>` a page break (`<pb facs n/>`), `¶` (and, optionally, an empty line) a new paragraph. A line ending in `-` joins the next (`<lb break="no"/>`), except before «und», «oder» … (a suspended compound: «graf- / unnd herrschafften»). `#`, `-`, `1.` at the start of a line are text. Constructs, comments and, if enabled, links and emphasis work within lines. `withLineSeparator("\n")` puts a newline before each `<lb/>` and `<pb/>` that does not start its parent, so the XML has one source line per line and words stay apart when the text is read without the elements (on in the `lub` and `sgMissiven` presets).
+Line-oriented diplomatic transcriptions: every source line is a line of the original (`<lb n/>`), `## <image id>` a page break (`<pb facs n/>`), `¶` (and, optionally, an empty line) a new paragraph. A line ending in `-` joins the next (`<lb break="no"/>`), except before «und», «oder» … (a suspended compound: «graf- / unnd herrschafften»). `withJoinMark('=')` names a mark that joins always, before «und» too: «urkh=» / «und haben» gives «urkh<lb break="no"/>und haben» (on in the `lub` preset). `#`, `-`, `1.` at the start of a line are text. Constructs, comments and, if enabled, links and emphasis work within lines. `withLineSeparator("\n")` puts a newline before each `<lb/>` and `<pb/>` that does not start its parent, so the XML has one source line per line and words stay apart when the text is read without the elements (on in the `lub` and `sgMissiven` presets).
 
 ## Presets
 
