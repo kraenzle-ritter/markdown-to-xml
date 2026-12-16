@@ -344,7 +344,11 @@ final class DomRenderer
 
             case $node instanceof Newline:
                 $next = $node->next();
-                $this->newline($node->getType() === Newline::HARDBREAK, $parent, $next instanceof Text ? $next->getLiteral() : '');
+                $hard = $node->getType() === Newline::HARDBREAK;
+                if (! $hard && $this->followsWrittenBreak($node, $parent)) {
+                    break;
+                }
+                $this->newline($hard, $parent, $next instanceof Text ? $next->getLiteral() : '');
                 break;
 
             case $node instanceof Emphasis:
@@ -457,6 +461,33 @@ final class DomRenderer
         if ($parent !== null && $literal !== '') {
             $parent->appendChild($this->dom->createTextNode($literal));
         }
+    }
+
+    /**
+     * Whether the line ends in a written break, `<br>` or an allowed `<lb/>`,
+     * that became an element: a soft break that is a line break would be a
+     * second one for the same line end.
+     */
+    private function followsWrittenBreak(Newline $newline, DOMNode $parent): bool
+    {
+        if ($this->options->mode === Mode::Transcription || $this->options->softBreak !== SoftBreak::LineBreak) {
+            return false;
+        }
+
+        $previous = $newline->previous();
+        while ($previous instanceof Text && trim($previous->getLiteral()) === '') {
+            $previous = $previous->previous();
+        }
+        if (! $previous instanceof HtmlInline || preg_match('#^<(br|lb)\s*/?>$#i', $previous->getLiteral()) !== 1) {
+            return false;
+        }
+
+        $last = $parent->lastChild;
+        while ($last instanceof DOMText && trim($last->data) === '') {
+            $last = $last->previousSibling;
+        }
+
+        return $last instanceof DOMElement && ! $last->hasChildNodes();
     }
 
     private function newline(bool $hard, DOMNode $parent, string $nextLine = ''): void

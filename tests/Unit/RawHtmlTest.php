@@ -23,6 +23,26 @@ final class RawHtmlTest extends TestCase
         );
     }
 
+    /** `<br>` at the end of a line is that line's break, not a second one (anton#925). */
+    public function test_a_br_before_a_line_break_is_one_line_break(): void
+    {
+        foreach (["A<br>\nB", "A<br/> \nB", "A\nB"] as $markdown) {
+            $this->assertSame('<p>A<lb/>B</p>', $this->xml($this->tei(), $markdown));
+            $this->assertSame('<p>A<lb/>B</p>', $this->xml(new Converter(Profile::ead2002()), $markdown));
+        }
+        $this->assertSame('<p>A<lb/><lb/>B</p>', $this->xml($this->tei(), 'A<br><br>B'), 'two that are written stay two');
+        $this->assertSame('<p><hi rend="bold">A<lb/>B</hi></p>', $this->xml($this->tei(), "**A<br>\nB**"));
+
+        $withLb = $this->tei(Options::make()->withAllowedElements(['lb' => true]));
+        $this->assertSame('<p>A<lb/>B</p>', $this->xml($withLb, "A<lb/>\nB"));
+    }
+
+    public function test_a_br_that_gives_no_element_leaves_the_line_break(): void
+    {
+        $this->assertSame('<p>A&lt;br&gt;<lb/>B</p>', $this->xml($this->tei(Options::make()->withRawHtml(RawHtml::Escape)), "A<br>\nB"));
+        $this->assertSame('<p>A<lb/>B</p>', $this->xml($this->tei(Options::make()->withRawHtml(RawHtml::Strip)), "A<br>\nB"));
+    }
+
     public function test_unknown_tags_are_removed_and_their_content_kept(): void
     {
         $converter = $this->tei();

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `<br>` (or an allowed `<lb/>`) at the end of a line and the line break after it are one line break, not two, where a soft break is a line break. Two written ones stay two.
+
 ## 0.3.0 – 2026-12-09
 
 - Transcription mode: new option `withJoinMark()`, a line-end mark that always joins the next line (`<lb break="no"/>`), also before «und», «oder» …, where a hyphen stays. The `lub` preset uses `=`, for words like «urkh= / und» (urkhund).
