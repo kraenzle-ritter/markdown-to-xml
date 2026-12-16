@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 – 2026-12-16
 
 - `<br>` (or an allowed `<lb/>`) at the end of a line and the line break after it are one line break, not two, where a soft break is a line break. Two written ones stay two.
 
